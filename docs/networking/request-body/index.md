@@ -20,7 +20,7 @@ permalink: /networking/request-body/
 
 ## 前提知識
 
-- [値を受け取って結果を返す](/unity-csharp-learning/networking/parameters/) を読んでいること。このページでは、そのページまでに作った `SampleHttpServer` のプロジェクトを書き換えます
+- [値を受け取って結果を返す](/unity-csharp-learning/networking/parameters/) を読んでいること
 - [List\<T\>](/unity-csharp-learning/csharp/list/) を読んでいること
 - [共有データと lock](/unity-csharp-learning/csharp/thread-safety/) を読んでいること
 
@@ -72,7 +72,7 @@ Hello
 
 ### サーバーを作る
 
-`SampleHttpServer` の `Program.cs` を、次のように書き換えます。ログを出すミドルウェアのほかには、届いた本文に `受け取りました: ` を付けて送り返すハンドラーを 1 つだけ登録します。
+サーバーの `Program.cs` を、次のように書き換えます。ログを出すミドルウェアのほかには、届いた本文に `受け取りました: ` を付けて送り返すハンドラーを 1 つだけ登録します。
 
 ```csharp
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);

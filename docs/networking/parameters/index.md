@@ -20,7 +20,7 @@ permalink: /networking/parameters/
 
 ## 前提知識
 
-- [ASP.NET Core でサーバーを作る](/unity-csharp-learning/networking/aspnetcore-server/) を読んでいること。このページでは、そのページで作った `SampleHttpServer` を書き換えます
+- [ASP.NET Core でサーバーを作る](/unity-csharp-learning/networking/aspnetcore-server/) を読んでいること
 
 ---
 

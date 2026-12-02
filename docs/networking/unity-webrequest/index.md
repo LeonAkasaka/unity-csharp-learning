@@ -19,7 +19,7 @@ permalink: /networking/unity-webrequest/
 
 ## 前提知識
 
-- [本文でデータを送る](/unity-csharp-learning/networking/request-body/) を読んでいること。このページでは、そのページまでに作った `SampleHttpServer` のプロジェクトを書き換えます
+- [本文でデータを送る](/unity-csharp-learning/networking/request-body/) を読んでいること
 - [Debug.Log でスクリプトの実行を確認する](/unity-csharp-learning/unity/debug-log/) を読んでいること
 - [コルーチンの待機方法](/unity-csharp-learning/unity/coroutine-waits/) まで読んでいること
 - [async と await](/unity-csharp-learning/csharp/async-await/) を読んでいること
@@ -54,7 +54,7 @@ public class UnityWebRequest : IDisposable
 
 [TCP で送る](/unity-csharp-learning/networking/tcp-send/) で学んだように、通信する 2 つのプログラムは、片方ずつ確かめます。先にサーバーを作って curl で確かめておけば、Unity から試してうまくいかないときに、Unity の側だけを調べれば済みます。
 
-`SampleHttpServer` の `Program.cs` を、次のように書き換えます。ログを出すミドルウェアのほかには、決まった文字列を返すハンドラーを 1 つだけ登録します。
+サーバーの `Program.cs` を、次のように書き換えます。ログを出すミドルウェアのほかには、決まった文字列を返すハンドラーを 1 つだけ登録します。
 
 ```csharp
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
@@ -312,7 +312,7 @@ GET https://www.rfc-editor.org/rfc/rfc2606.txt → 200
 
 Console ビューの一覧には、ログの先頭の 2 行だけが表示されます。RFC 2606 の本文は空の行から始まるので、一覧では 1 行目だけが見えます。ログを選択すると、Console ビューの下の欄に、`Network Working Group` で始まる本文の全体が表示されます。ブラウザで同じ URL を開くと、同じ文書が表示されます。
 
-このリクエストは `SampleHttpServer` には送られていないので、サーバーのログには何も表示されません。接続先は、URL だけで決まります。
+このリクエストは自分のサーバーには送られていないので、サーバーのログには何も表示されません。接続先は、URL だけで決まります。
 
 確かめたら、`Get Url` を `http://localhost:8080/hello` に戻しておきます。
 
@@ -324,7 +324,7 @@ Console ビューの一覧には、ログの先頭の 2 行だけが表示され
 
 ### サーバーにハンドラーを追加する
 
-`SampleHttpServer` の `Program.cs` で、`/hello` のハンドラーの後ろに、次のハンドラーを追加します。届いた本文をサーバーのログに出力し、`受け取りました: ` を付けて送り返します。
+サーバーの `Program.cs` で、`/hello` のハンドラーの後ろに、次のハンドラーを追加します。届いた本文をサーバーのログに出力し、`受け取りました: ` を付けて送り返します。
 
 ```csharp
 app.MapPost("/echo", async (Stream body) =>
@@ -562,7 +562,7 @@ public class RequestTester : MonoBehaviour
 }
 ```
 
-`SampleHttpServer` の `Program.cs` は、「5. POST を送る」で示した全体のとおりです。
+サーバーの `Program.cs` は、「5. POST を送る」で示した全体のとおりです。
 
 ---
 
@@ -582,7 +582,7 @@ await request.SendWebRequest();
 Debug.Log(request.downloadHandler.text);
 ```
 
-たとえば、`SampleHttpServer` が返す `404` の応答は、本文が空です。このコードでは空の行が出力されるだけで、エラーは表示されません。「本文が空だった」のか「失敗した」のかを区別できないので、必ず先に `result` を確かめます。
+たとえば、このページのサーバーが返す `404` の応答は、本文が空です。このコードでは空の行が出力されるだけで、エラーは表示されません。「本文が空だった」のか「失敗した」のかを区別できないので、必ず先に `result` を確かめます。
 
 ### サーバーを起動し忘れる
 

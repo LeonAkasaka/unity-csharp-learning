@@ -19,7 +19,7 @@ permalink: /networking/conditional-get/
 
 ## 前提知識
 
-- [ポーリングで追いつく](/unity-csharp-learning/networking/polling/) を読んでいること。このページでは、そのページで完成した `SampleLikeServer` と `LikeButton` を書き換えます
+- [ポーリングで追いつく](/unity-csharp-learning/networking/polling/) を読んでいること。このページでは、そのページで完成したサーバーと `LikeButton` を書き換えます
 
 ---
 
@@ -63,7 +63,7 @@ sequenceDiagram
 
 ## 3. サーバーで 304 を返す
 
-`SampleLikeServer` の `Program.cs` の `app.MapGet("/likes", ...)` を、次のように書き換えます。全体は「7. 完成したコード」を見てください。
+サーバーの `Program.cs` の `app.MapGet("/likes", ...)` を、次のように書き換えます。全体は「7. 完成したコード」を見てください。
 
 ```csharp
 app.MapGet("/likes", async (HttpContext context, int? delay) =>
@@ -302,7 +302,7 @@ Unity のボタンを押したときも、次のポーリングで 1 回だけ `
 
 ## 7. 完成したコード
 
-`SampleLikeServer` の `Program.cs` です。
+サーバーの `Program.cs` です。
 
 ```csharp
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);

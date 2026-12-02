@@ -23,7 +23,7 @@ permalink: /networking/json/
 
 ## 前提知識
 
-- [Unity から通信する](/unity-csharp-learning/networking/unity-webrequest/) を読んでいること。このページでは、`SampleHttpServer` のプロジェクトを書き換え、Unity では新しく `MessageClient` を作ります
+- [Unity から通信する](/unity-csharp-learning/networking/unity-webrequest/) を読んでいること。このページでは、Unity で新しく `MessageClient` を作ります
 - [レコード](/unity-csharp-learning/csharp/records/) を読んでいること
 - [補足: 現実時間の取得（DateTime と DateTimeOffset）](/unity-csharp-learning/unity/time-datetime/) を読んでいること
 
@@ -168,7 +168,7 @@ public static T FromJson<T>(string json);
 
 ここからは、番号、送信者、本文、受信時刻を持つメッセージを、サーバーに保存して取得する例を作ります。[本文でデータを送る](/unity-csharp-learning/networking/request-body/) で扱ったメッセージの保存を、JSON を使う形に発展させます。
 
-直前の [Unity から通信する](/unity-csharp-learning/networking/unity-webrequest/) では、`SampleHttpServer` は `/hello` と `/echo` を扱うサーバーになっていました。ここではその `Program.cs` 全体を、次のコードに書き換えます。これ以降は `/messages` を使い、Unity 側は最小例で作った `MessageClient` を後で書き換えて接続します。
+サーバーの `Program.cs` 全体を、次のコードに書き換えます。これ以降は `/messages` を使い、Unity 側は最小例で作った `MessageClient` を後で書き換えて接続します。
 
 Unity 側では `JsonUtility` を自分で呼びますが、このサーバーでは ASP.NET Core が、受信した JSON をハンドラーの引数へデシリアライズし、戻り値のオブジェクトを JSON へシリアライズしてくれるため、変換のコードを書く必要はありません。
 

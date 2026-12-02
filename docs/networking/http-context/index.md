@@ -19,7 +19,7 @@ permalink: /networking/http-context/
 
 ## 前提知識
 
-- [本文でデータを送る](/unity-csharp-learning/networking/request-body/) を読んでいること。このページでは、そのページまでに作った `SampleHttpServer` のプロジェクトを書き換えます
+- [本文でデータを送る](/unity-csharp-learning/networking/request-body/) を読んでいること
 
 ---
 
@@ -67,7 +67,7 @@ sequenceDiagram
 
 ## 2. 引数で書いたハンドラー
 
-比べるための元になるハンドラーを、ここまでと同じ書き方で作ります。`SampleHttpServer` の `Program.cs` を、次のように書き換えます。
+比べるための元になるハンドラーを、ここまでと同じ書き方で作ります。サーバーの `Program.cs` を、次のように書き換えます。
 
 ```csharp
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);

@@ -19,7 +19,7 @@ permalink: /networking/failure-handling/
 
 ## 前提知識
 
-- [JSON でやり取りする](/unity-csharp-learning/networking/json/) を読んでいること。このページでは、そのページの `SampleHttpServer` にパスを追加します
+- [JSON でやり取りする](/unity-csharp-learning/networking/json/) を読んでいること。このページでは、そのページのサーバーにパスを追加します
 - [キャンセル](/unity-csharp-learning/csharp/task-cancellation/) を読んでいること
 - [例外](/unity-csharp-learning/csharp/exceptions/) を読んでいること
 
@@ -42,7 +42,7 @@ permalink: /networking/failure-handling/
 
 ## 2. 確かめるためのパスをサーバーに追加する
 
-`SampleHttpServer` の `Program.cs` の `app.Run` の前に、次のコードを追加します。どちらも、失敗を確かめるためだけのパスです。
+サーバーの `Program.cs` の `app.Run` の前に、次のコードを追加します。どちらも、失敗を確かめるためだけのパスです。
 
 ```csharp
 // 動作確認用：指定した秒数だけ待ってから応答する

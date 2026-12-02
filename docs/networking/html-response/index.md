@@ -20,7 +20,7 @@ permalink: /networking/html-response/
 
 ## 前提知識
 
-- [値を受け取って結果を返す](/unity-csharp-learning/networking/parameters/) を読んでいること。このページでは新しいプロジェクトを作るので、そのページで作った `SampleHttpServer` のコードは使いません
+- [値を受け取って結果を返す](/unity-csharp-learning/networking/parameters/) を読んでいること
 - [文字列リテラルと書式（補足）](/unity-csharp-learning/csharp/string-literals/) で、生文字列リテラル `"""` を読んでいること
 - HTML のタグ（`<h1>` や `<b>` など）を見たことがあること。このページでは、HTML の書き方そのものは説明しません
 
@@ -53,14 +53,7 @@ Web サーバーが返す HTML には、大きく分けて 2 つの作り方が�
 
 ## 2. 文字列で HTML を返してみる
 
-このページ用に、新しいプロジェクトを作ります。前の回の `SampleHttpServer` とは別のフォルダーで作業し、`SampleHttpServer` が動いていたら Ctrl+C で止めておきます。どちらもポート 8080 を使うからです。
-
-```powershell
-dotnet new web -n SampleHtmlServer
-cd SampleHtmlServer
-```
-
-まず、ここまでと同じように、文字列を返すハンドラーで HTML を返してみます。`Program.cs` を次のように書き換えます。ログを出すミドルウェアは、[ASP.NET Core でサーバーを作る](/unity-csharp-learning/networking/aspnetcore-server/) の「5. リクエストと応答をログに出す」と同じものです。
+まず、ここまでと同じように、文字列を返すハンドラーで HTML を返してみます。サーバーの `Program.cs` を次のように書き換えます。ログを出すミドルウェアは、[ASP.NET Core でサーバーを作る](/unity-csharp-learning/networking/aspnetcore-server/) の「5. リクエストと応答をログに出す」と同じものです。
 
 ```csharp
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
@@ -479,4 +472,4 @@ if (name != null && name.Contains("<script"))
 
 ## 次のステップ
 
-[本文でデータを送る](/unity-csharp-learning/networking/request-body/) では、[値を受け取って結果を返す](/unity-csharp-learning/networking/parameters/) で作った `SampleHttpServer` を書き換えて、サーバーにデータを送って保存してもらいます。このページの `SampleHtmlServer` は使わないので、動いていたら Ctrl+C で止めてから、`SampleHttpServer` で作業します。
+[本文でデータを送る](/unity-csharp-learning/networking/request-body/) では、サーバーにデータを送って保存してもらいます。

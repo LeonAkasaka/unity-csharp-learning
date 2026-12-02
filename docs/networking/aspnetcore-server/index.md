@@ -93,6 +93,8 @@ cd SampleHttpServer
 | `appsettings.json`、`appsettings.Development.json` | アプリの設定ファイル。このシリーズでは、まだ使わない |
 | `Properties/launchSettings.json` | `dotnet run` で起動するときの設定ファイル |
 
+この後のページでも、このプロジェクトの `Program.cs` を書き換えて、サーバーを作ります。
+
 生成された `Program.cs` は、次のようになっています。
 
 ```csharp
@@ -163,7 +165,7 @@ public void Run(string? url = null);
 
 > 💡 **ポイント**: URL を指定しないと、`Properties/launchSettings.json` の `applicationUrl` に書かれた URL で起動します。この URL のポート番号は、プロジェクトを作るたびにランダムに決まります。このシリーズでは、どの環境でも同じ URL になるように、`Run` で指定します。
 
-サーバーを起動します。前の回の `SampleServer` が動いていたら、先に Ctrl+C で止めておきます（理由は「[よくあるミス](#よくあるミス)」で説明します）。
+サーバーを起動します。
 
 ```powershell
 dotnet run
@@ -403,9 +405,9 @@ curl は `Transfer-Encoding: chunked` を理解しているので、長さの行
 
 ## よくあるミス
 
-### TCP で作ったサーバーを止め忘れる
+### ほかのプログラムがポート 8080 を使っている
 
-前の回の `SampleServer` がポート 8080 で動いたままだと、`SampleHttpServer` は起動に失敗します。
+ほかのプログラムがポート 8080 で待ち受けていると、サーバーは起動に失敗します。
 
 ```
 fail: Microsoft.Extensions.Hosting.Internal.Host[11]
@@ -413,7 +415,7 @@ fail: Microsoft.Extensions.Hosting.Internal.Host[11]
       System.IO.IOException: Failed to bind to address http://127.0.0.1:8080: address already in use.
 ```
 
-[TCP で受け取る](/unity-csharp-learning/networking/tcp-receive/) の「よくあるミス」と同じく、1 つのポートで待ち受けられるのは 1 つのプログラムだけです。`SampleServer` を Ctrl+C で止めてから起動し直します。
+[TCP で受け取る](/unity-csharp-learning/networking/tcp-receive/) の「よくあるミス」と同じく、1 つのポートで待ち受けられるのは 1 つのプログラムだけです。ポート 8080 を使っているプログラムを止めてから、起動し直します。
 
 ---
 

@@ -19,7 +19,7 @@ permalink: /networking/multiple-clients/
 
 ## 前提知識
 
-- [失敗に備える](/unity-csharp-learning/networking/failure-handling/) を読んでいること。このページでは新しいプロジェクトを作るので、そのページまでの `SampleHttpServer` のコードは使いません
+- [失敗に備える](/unity-csharp-learning/networking/failure-handling/) を読んでいること
 - [Unity UI とボタン操作](/unity-csharp-learning/unity/unity-ui/) で、ボタンのクリックをスクリプトと結び付けられること
 - [TextMesh Pro](/unity-csharp-learning/unity/textmesh-pro/) で、`TMP_Text` の文字列を書き換えられること
 - Multiplayer Play Mode を使うため、Unity 6.3 以降を使っていること
@@ -45,14 +45,7 @@ permalink: /networking/multiple-clients/
 
 ## 2. いいねのサーバーを作る
 
-作業用のフォルダーで、新しいプロジェクトを作ります。
-
-```powershell
-dotnet new web -n SampleLikeServer
-cd SampleLikeServer
-```
-
-`Program.cs` を次のように書き換えます。
+サーバーの `Program.cs` を、次のように書き換えます。
 
 ```csharp
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
@@ -138,7 +131,7 @@ public abstract IHeaderDictionary Headers { get; }
 
 [TCP で送る](/unity-csharp-learning/networking/tcp-send/) で学んだように、通信する 2 つのプログラムは、片方ずつ確かめます。まず、curl を 2 つのクライアントに見立てて、サーバーを確かめます。
 
-前の回までの `SampleHttpServer` が動いていたら、Ctrl+C で止めておきます。どちらもポート 8080 を使うからです。`SampleLikeServer` のフォルダーで、サーバーを起動します。
+サーバーを起動します。
 
 ```powershell
 dotnet run
@@ -501,16 +494,6 @@ sequenceDiagram
 ---
 
 ## よくあるミス
-
-### 前の回のサーバーを止め忘れる
-
-`SampleHttpServer` がポート 8080 で動いたままだと、`SampleLikeServer` は起動に失敗します。
-
-```
-System.IO.IOException: Failed to bind to address http://127.0.0.1:8080: address already in use.
-```
-
-1 つのポートで待ち受けられるのは 1 つのプログラムだけです。`SampleHttpServer` を Ctrl+C で止めてから起動し直します。
 
 ### クライアントの名前をシーンに保存する
 

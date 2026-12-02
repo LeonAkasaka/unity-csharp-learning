@@ -19,7 +19,7 @@ permalink: /networking/polling/
 
 ## 前提知識
 
-- [複数のクライアントをつなぐ](/unity-csharp-learning/networking/multiple-clients/) を読んでいること。このページでは、そのページの `SampleLikeServer` と `LikeButton` を書き換えます
+- [複数のクライアントをつなぐ](/unity-csharp-learning/networking/multiple-clients/) を読んでいること。このページでは、そのページの `LikeButton` を書き換えます
 
 ---
 
@@ -51,7 +51,59 @@ sequenceDiagram
 
 ## 2. 定期的に取得する
 
-サーバーは、[複数のクライアントをつなぐ](/unity-csharp-learning/networking/multiple-clients/) の `SampleLikeServer` のまま使います。起動しておきます。
+サーバーの `Program.cs` を、次のコードにします。[複数のクライアントをつなぐ](/unity-csharp-learning/networking/multiple-clients/) で作った、いいねのサーバーと同じです。
+
+```csharp
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+WebApplication app = builder.Build();
+
+app.Use(async (context, next) =>
+{
+    HttpRequest request = context.Request;
+    string clientId = request.Headers["Client-Id"].ToString();
+    if (clientId == "")
+    {
+        clientId = "名乗っていない";
+    }
+    Console.WriteLine($"--> {request.Method} {request.Path} ({clientId})");
+    await next(context);
+    Console.WriteLine($"<-- {context.Response.StatusCode} ({clientId})");
+});
+
+LikeCounter counter = new LikeCounter();
+
+app.MapGet("/likes", () => new LikeCount(counter.Get()));
+app.MapPost("/likes", () => new LikeCount(counter.Add()));
+
+app.Run("http://localhost:8080");
+
+record LikeCount(int Count);
+
+class LikeCounter
+{
+    private readonly object _lock = new object();
+    private int _count;
+
+    public int Get()
+    {
+        lock (_lock)
+        {
+            return _count;
+        }
+    }
+
+    public int Add()
+    {
+        lock (_lock)
+        {
+            _count++;
+            return _count;
+        }
+    }
+}
+```
+
+サーバーを起動しておきます。
 
 ```powershell
 dotnet run
@@ -290,7 +342,7 @@ sequenceDiagram
 
 ### 遅い応答を作る
 
-問題を確かめるために、サーバーの応答をわざと遅らせます。`SampleLikeServer` の `Program.cs` の `app.MapGet("/likes", ...)` の行を、次のように書き換えます。
+問題を確かめるために、サーバーの応答をわざと遅らせます。サーバーの `Program.cs` の `app.MapGet("/likes", ...)` の行を、次のように書き換えます。
 
 ```csharp
 app.MapGet("/likes", async (int? delay) =>
@@ -504,7 +556,7 @@ unity-5d0b: 古い回数 3 は表示しません（表示中は 4）
 
 ## 6. 完成したコード
 
-`SampleLikeServer` の `Program.cs` です。
+サーバーの `Program.cs` です。
 
 ```csharp
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);

@@ -75,14 +75,7 @@ sequenceDiagram
 
 サーバーのコンソールに 1 行入力すると、それを通知としてクライアントに届けるサーバーを作ります。
 
-作業用のフォルダーで、新しいプロジェクトを作ります。
-
-```powershell
-dotnet new web -n SampleNotificationServer
-cd SampleNotificationServer
-```
-
-`Program.cs` を次のように書き換えます。
+サーバーの `Program.cs` を、次のように書き換えます。
 
 ```csharp
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
@@ -452,7 +445,7 @@ sequenceDiagram
 
 ## 7. 完成したコード
 
-`SampleNotificationServer` の `Program.cs` です。
+サーバーの `Program.cs` です。
 
 ```csharp
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
